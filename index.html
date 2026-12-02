@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>ATR READING</title>
+  <meta name="description" content="Lector de libros PDF minimalista.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ATR READING">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#000000" id="themeColor">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="preload" href="vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ============================ Biblioteca ============================ -->
+  <main id="library" class="library">
+    <div class="edge-top" aria-hidden="true"></div>
+    <header class="nav" id="libNav">
+      <div class="nav-row">
+        <div class="nav-start">
+          <button class="nav-btn icon" id="heartBtn" type="button" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A4.8 4.8 0 0 1 12 6.6 4.8 4.8 0 0 1 21.2 11C19 15.6 12 20 12 20z"/></svg>
+          </button>
+          <button class="nav-btn icon" id="musicBtn" type="button" aria-label="Letras">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          </button>
+        </div>
+        <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 1 3-2.2 6-2.2 9-1v13c-3-1.2-6-1.2-9 1-3-2.2-6-2.2-9-1z"/><path d="M12 6.5v13"/></svg>
+        <span>ATR READING</span>
+        </div>
+        <div class="nav-end">
+          <button class="nav-btn icon" id="addBtn" type="button" aria-label="Añadir libro">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="nav-btn icon" id="settingsBtn" type="button" aria-label="Ajustes">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span class="upd-badge" id="updBadge" hidden>Actualización</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="lib-scroll" id="libScroll">
+
+
+      <section id="allSec">
+        <div class="lib-tools" id="libTools" hidden>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+            <input id="libSearch" type="search" placeholder="Buscar" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          </label>
+          <button class="nav-btn icon sort-btn" id="sortBtn" type="button" aria-label="Ordenar">
+            <svg viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5"/></svg>
+          </button>
+        </div>
+        <p class="lib-none" id="libNone" hidden>Sin resultados</p>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <div class="empty" id="empty" hidden>
+        <h2>Sin libros</h2>
+        <div class="empty-btns">
+          <button class="btn-plain" id="emptyAdd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Añadir libro</span></button>
+          <button class="btn-plain" id="emptyFolder" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Añadir carpeta</span></button>
+        </div>
+      </div>
+
+    </div>
+
+    <input type="file" id="fileInput" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden>
+    <input type="file" id="folderInput" webkitdirectory multiple hidden>
+    <input type="file" id="restoreInput" hidden>
+  </main>
+
+  <!-- ============================ Favoritos ============================ -->
+  <section id="favs" class="favs" hidden>
+    <header class="nav scrolled">
+      <div class="nav-row">
+        <div class="nav-start">
+          <button class="nav-btn icon" id="favBack" type="button" aria-label="Biblioteca">
+            <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+          </button>
+        </div>
+        <div class="brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 1 3-2.2 6-2.2 9-1v13c-3-1.2-6-1.2-9 1-3-2.2-6-2.2-9-1z"/><path d="M12 6.5v13"/></svg>
+          <span>ATR READING</span>
+        </div>
+        <div class="nav-end"></div>
+      </div>
+    </header>
+    <div class="favs-scroll" id="favScroll">
+      <div id="favBar">
+        <div class="fav-top">
+          <h1 class="large-title fav-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-9A4.8 4.8 0 0 1 12 6.6 4.8 4.8 0 0 1 21.2 11C19 15.6 12 20 12 20z"/></svg>Favoritos</h1>
+        </div>
+        <div class="seg fav-seg" id="favFilters">
+          <button data-k="all" type="button">Todo</button>
+          <button data-k="quote" type="button">Frases</button>
+          <button data-k="page" type="button">Páginas</button>
+          <button data-k="chapter" type="button">Capítulos</button>
+        </div>
+      </div>
+      <div class="fav-grid" id="favGrid"></div>
+      <p class="lib-none" id="favNone" hidden>Nada aquí</p>
+      <div class="empty fav-empty" id="favEmpty" hidden><h2>Sin favoritos</h2></div>
+    </div>
+  </section>
+
+  <!-- ============================== Letras ============================== -->
+  <section id="lyrics" class="favs lyr" hidden>
+    <header class="nav scrolled">
+      <div class="nav-row">
+        <div class="nav-start">
+          <button class="nav-btn icon" id="lyrBack" type="button" aria-label="Biblioteca">
+            <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+          </button>
+        </div>
+        <div class="brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 1 3-2.2 6-2.2 9-1v13c-3-1.2-6-1.2-9 1-3-2.2-6-2.2-9-1z"/><path d="M12 6.5v13"/></svg>
+          <span>ATR READING</span>
+        </div>
+        <div class="nav-end">
+          <button class="nav-btn icon" id="lyrSearchBtn" type="button" aria-label="Buscar canción" hidden>
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          </button>
+          <button class="nav-btn icon" id="lyrTr" type="button" aria-label="Traducción" hidden>
+            <svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5.5 7M11 5c-.8 3.6-3.4 6.6-7 8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg>
+          </button>
+          <button class="nav-btn icon" id="lyrMore" type="button" aria-label="Ajustes">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="favs-scroll lyr-scroll" id="lyrScroll">
+      <div class="lyr-find" id="lyrFind">
+        <div class="fav-top">
+          <h1 class="large-title fav-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Letras</h1>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input id="lyrQ" type="search" placeholder="Canción o artista" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div id="lyrSp"></div>
+        <div class="group lyr-res" id="lyrRes"></div>
+      </div>
+      <div class="lyr-now" id="lyrNow" hidden>
+        <img id="lyrArt" alt="">
+        <div><b id="lyrTrack"></b><span id="lyrArtist"></span></div>
+      </div>
+      <p class="lyr-trst" id="lyrTrSt" hidden></p>
+      <div class="lyr-lines" id="lyrLines"></div>
+    </div>
+    <div class="lyr-play" id="lyrPlay" hidden>
+      <button class="lyr-pp" id="lyrPP" type="button" aria-label="Reproducir"></button>
+      <span class="lyr-time" id="lyrTime">0:00</span>
+    </div>
+  </section>
+
+  <!-- ============================== Lector ============================== -->
+  <section id="reader" class="reader" hidden>
+    <div class="r-scroll" id="rScroll">
+      <article class="r-text" id="rText" lang="es"></article>
+      <div class="r-pages" id="rPages"></div>
+    </div>
+
+    <div class="r-mini" id="rMini"></div>
+
+    <header class="r-top" id="rTop">
+      <button class="r-btn glass round back" id="rBack" type="button" aria-label="Biblioteca">
+        <svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="r-title-wrap"><div class="r-title glass" id="rTitle"></div></div>
+      <div class="r-group glass">
+        <button class="r-btn" id="rFind" type="button" aria-label="Buscar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        </button>
+        <button class="r-btn" id="rFav" type="button" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9A4.8 4.8 0 0 1 12 6.6 4.8 4.8 0 0 1 21.2 11C19 15.6 12 20 12 20z"/></svg>
+        </button>
+        <button class="r-btn" id="rMark" type="button" aria-label="Marcador">
+          <svg viewBox="0 0 24 24"><path d="M18 20.5l-6-3.8-6 3.8V5.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="r-btn" id="rToc" type="button" aria-label="Índice">
+          <svg viewBox="0 0 24 24"><path d="M20.5 6H9M20.5 12H13M20.5 18H13"/><path d="M4 4v4a2 2 0 0 0 2 2h3M4 8v8a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button class="r-btn" id="rAa" type="button" aria-label="Ajustes">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <footer class="r-bottom glass" id="rBottom">
+      <input type="range" id="rSlider" min="1" max="1" value="1" aria-label="Página">
+      <div class="r-pos"><span id="rPos"></span><span id="rLeft"></span></div>
+    </footer>
+
+    <div class="r-loading" id="rLoading" hidden>
+      <div class="spinner"></div>
+      <p id="rLoadingText">Preparando el libro…</p>
+      <div class="bar"><div id="rLoadingBar"></div></div>
+    </div>
+
+    <div class="toast glass" id="toast" hidden></div>
+
+    <!-- Aparece al seleccionar texto: subrayar (se guarda en favoritos) o compartir. -->
+    <div class="r-sel" id="rSel" hidden>
+      <button class="hl-dot" data-color="y" type="button" aria-label="Subrayar en amarillo"></button>
+      <button class="hl-dot" data-color="b" type="button" aria-label="Subrayar en azul"></button>
+      <button class="hl-dot" data-color="p" type="button" aria-label="Subrayar en rosa"></button>
+      <span class="r-sel-sep"></span>
+      <button class="r-sel-btn" type="button" aria-label="Compartir como imagen">
+        <svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Hojas modales (se rellenan desde app.js) -->
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet glass-sheet" id="sheet" hidden role="dialog" aria-modal="true">
+    <div class="grabber"></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+  <div class="alert-wrap" id="alertWrap" hidden>
+    <div class="alert" id="alert" role="alertdialog"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
